@@ -161,20 +161,21 @@ function GameController(
             return null;
         }
 
-        function detectDraw() {
-            for (let i = 0; i < 3; i++) {
-                for (let j = 0; j < 3; j++) {
-                     if (board[i][j].getValue() === 0) {
-                        return false
-                     }
-                }
-            }
-            return true;
-        }
+        // function detectDraw() {
+        //     for (let i = 0; i < 3; i++) {
+        //         for (let j = 0; j < 3; j++) {
+        //              if (board[i][j].getValue() === 0) {
+        //                 return false
+        //              }
+        //         }
+        //     }
+        //     return true;
+        // }
 
         function detectDraw() {
-            board.every(row => row.every(cell => cell.getValue() !== 0));
+            return board.every(row => row.every(cell => cell.getValue() !== 0));
         }
+        
         let winner = checkRows() || checkCols() || checkDiagonal();
         if (winner) return winner;
         if (detectDraw()) return 'draw';
