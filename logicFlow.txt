@@ -39,17 +39,6 @@ my approach:
         - else 
             newRound()
         - swap player turn
-
-- checkWinner(currentPlayer)
-    - if cell match 3 in a row
-        - print winner
-    - else return;
-
-- reset()
-    - reset board value to 0()
-    - reset player score()
-
-
 obj {
     this.addToken(player),
     this.getValue
@@ -59,8 +48,3 @@ obj {
 [obj, obj, obj],
 [obj, obj, obj]
 
-winning condition
-rn + c123
-cn + r123
-r1c1 r2c2 r3c3
-r1c3 r2c2 r3c1

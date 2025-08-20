@@ -246,6 +246,12 @@ function ScreenController() {
         const selectedRow = parseInt(e.target.dataset.row);
         if (selectedColumn === undefined || selectedRow === undefined) return;
 
+        // check current cell
+        // Prevent changing turn when click the same spot
+        if (e.target.textContent !== '') return;
+
+
+
         game.playRound(selectedRow, selectedColumn);
         updateScreen();
     }
