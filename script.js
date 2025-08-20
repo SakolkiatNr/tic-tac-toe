@@ -29,9 +29,6 @@ function Gameboard() {
     return { getBoard, printBoard };
 }
 
-const test = Gameboard();
-
-
 function Cell() {
     /* cell represent one square of the board:
     0: cell is empty
@@ -53,4 +50,13 @@ function Cell() {
         addMark,
         getValue
     };
+}
+
+// Responsible for controlling the flow and state of the game
+function GameController(
+    playerOneName = 'Player 1',
+    playerTwoName = 'Player 2'
+) {
+    
+    const board = Gameboard();
 }
