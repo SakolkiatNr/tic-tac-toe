@@ -11,9 +11,9 @@ my approach:
 
 - create gameboard()
     - create array of gameboard 3x3
-    arr = r1[c1, c2, c3],
-          r2[c1, c2, c3],
-          r3[c1, c2, c3]
+    arr = r1 [c1, c2, c3],
+          r2 [c1, c2, c3],
+          r3 [c1, c2, c3]
     - each block contains
         - token: 0, playerTokens
 
@@ -48,3 +48,16 @@ my approach:
 - reset()
     - reset board value to 0()
     - reset player score()
+
+
+obj {
+    this.addToken(player),
+    this.getValue
+}
+
+[ojj, obj, obj],
+[obj, obj, obj],
+[obj, obj, obj]
+
+how to get coordinate
+board[row][col]

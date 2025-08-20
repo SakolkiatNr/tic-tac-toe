@@ -1,3 +1,4 @@
+// Gameboard display
 function Gameboard() {
     const rows = 3;
     const columns = 3;
@@ -13,10 +14,23 @@ function Gameboard() {
         }
     }
 
-    // var for UI
+    // variable for UI
     const getBoard = () => board;
 
+    // gameboard display on console
+    const printBoard = () => {
+        // map value each row, and each column 
+        const boardWithValue = board.map((row) => 
+            row.map((cell) => cell.getValue())
+        );
+        console.log(boardWithValue);
+    }
+
+    return { getBoard, printBoard };
 }
+
+const test = Gameboard();
+
 
 function Cell() {
     /* cell represent one square of the board:
@@ -27,8 +41,8 @@ function Cell() {
 
     let value = 0;
 
-    // set player token when cell is being clicked
-    const addToken = (player) => {
+    // set player mark when cell is being clicked
+    const addMark = (player) => {
         value = player;
     };
 
@@ -36,7 +50,7 @@ function Cell() {
     const getValue = () => value;
 
     return {
-        addToken,
+        addMark,
         getValue
     };
 }
