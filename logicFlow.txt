@@ -1,0 +1,48 @@
+tic tac toe
+
+concept checklist: 
+- IIFE
+- Factory function
+- Closure
+- State
+
+my approach:
+
+- create gameboard
+    - create array of gameboard 3x3
+    arr = r1[c1, c2, c3],
+          r2[c1, c2, c3],
+          r3[c1, c2, c3]
+    - each block contains
+        - token: 0, playerTokens
+
+- render board()
+
+- create player()
+    - input player 1 name
+    - input player 2 name
+
+- checkWinner(currentPlayer)
+    - if cell match 3 in a row
+        - print winner
+    - else return;
+
+- when click
+    - newRound()
+        - player1
+            - set player1 as current token
+        - player turn
+            - if cell token = 0
+                - write current token
+            - if cell token != 0
+                - return
+        - render board()
+        - swap player token
+
+        - if checkWinner()
+            return
+        - else 
+            newRound()
+
+
+
