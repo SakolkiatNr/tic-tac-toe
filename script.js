@@ -249,6 +249,8 @@ function ScreenController() {
         game.playRound(selectedRow, selectedColumn);
         updateScreen();
     }
+
+
     // add event listener
     boardDiv.addEventListener('click', clickHandlerBoard);
     
@@ -258,3 +260,10 @@ function ScreenController() {
 
 ScreenController();
 
+// !TODO
+// Fix when click on the same cell multipletimes
+// Add modal when player wins or draw
+// Add score display
+// Add player turn display
+// Add restart game
+    // reset player name and score
