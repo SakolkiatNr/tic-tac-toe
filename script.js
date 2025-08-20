@@ -48,8 +48,7 @@ function Cell() {
     /* cell represent one square of the board:
     0: cell is empty
     1: Player1's token
-    2: Player2's token
-    */
+    2: Player2's token */
 
     let value = 0;
 
@@ -105,26 +104,21 @@ function GameController(
         console.log(`${getActivePlayer().name}'s turn!`);
         board.addMark(getActivePlayer().mark, row, col);
 
-        // Check winner function here
         // check winner
-            // if true
-                // declare winner
-                // reset button
-                // clear board
-                // reset score
-            // else return
+        console.log(`result: ${checkWinner(board.getBoard())}`);
 
         switchPlayerTurn();
         printNewTurn();
     }
 
-    // winning condition
-    //     r(n) + c123 row win 
-    //     cn + r123 column win
-    //     r1c1 r2c2 r3c3 diagonal win
-    //     r1c3 r2c2 r3c1 diagonal win
-
+    
     function checkWinner(board) {
+        // winning condition
+        //     r(n) + c123 row win 
+        //     cn + r123 column win
+        //     r1c1 r2c2 r3c3 diagonal win
+        //     r1c3 r2c2 r3c1 diagonal win
+
         // return winner marker or 'draw'
 
         function checkRows() {
@@ -138,6 +132,7 @@ function GameController(
             }
             return null;
         }
+
         function checkCols() {
             for (let j = 0; j < 3; j++) {
                 let player = board[0][j].getValue();
@@ -148,29 +143,6 @@ function GameController(
             }
             return null;
         }
-        function checkDiagonal() {
-            let player = board[1][1].getValue();
-            if (player !== 0) {
-                // top-left to bottom-right
-                if (player === board[0][0].getValue() && player === board[2][2].getValue())
-                    return player;
-                // top-right to bottom-left
-                if (player === board[0][2].getValue() && player === board[2][0].getValue())
-                    return player;
-            }
-            return null;
-        }
-
-        // function detectDraw() {
-        //     for (let i = 0; i < 3; i++) {
-        //         for (let j = 0; j < 3; j++) {
-        //              if (board[i][j].getValue() === 0) {
-        //                 return false
-        //              }
-        //         }
-        //     }
-        //     return true;
-        // }
 
         function detectDraw() {
             return board.every(row => row.every(cell => cell.getValue() !== 0));
@@ -188,8 +160,54 @@ function GameController(
 
     return {
         playRound,
-        getActivePlayer
+        getActivePlayer,
+        getBoard: board.getBoard()
     }
 }
 
-const game1 = GameController();
+function ScreenController() {
+    const game = GameController();
+    const playerTurnDiv = document.querySelector('.turn');
+    const boardDiv = document.querySelector('.board');
+
+    const updateScreen = () => {
+        // clear screen
+        boardDiv.textContent = '';
+
+        // new Board
+        const board = game.getBoard();
+        const activePlayer = game.getActivePlayer();
+
+        // display player's turn
+        playerTurnDiv.textContent = `${activePlayer.name}'s turn...`;
+
+        // render boardcells
+        board.forEach(row => {
+            row.forEach((cell, index) => {
+                // button for each cell
+                const cellBtn = document.createElement('button');
+                cellBtn.classList.add('cell');
+                cellBtn.dataset.column = index;
+                cellBtn.dataset.row = row;
+                cellBtn.textContent = cell.getValue();
+                boardDiv.appendChild(cellBtn);
+            });
+        })
+    }
+
+    // add eventlistener to the board func
+    function clickHandlerBoard(e) {
+        const selectedColumn = e.target.dataset.column
+        const selectedRow = e.target.dataset.row
+        if (!selectedColumn || selectedRow) return;
+
+        game.playRound(selectedRow, selectedColumn);
+        updateScreen();
+    }
+    // add event listener
+    boardDiv.addEventListener('click', clickHandlerBoard);
+    
+    // initial render
+    updateScreen();
+}
+
