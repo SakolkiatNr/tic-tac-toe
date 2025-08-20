@@ -42,7 +42,7 @@ function Gameboard() {
         else return 'This cell was taken!'
     };
 
-    return { getBoard, printBoard, addMark };
+    return { getBoard, printBoard, addMark, resetBoard};
 }
 
 // Cell data
@@ -227,10 +227,17 @@ function ScreenController() {
                 cellBtn.classList.add('cell');
                 cellBtn.dataset.column = index;
                 cellBtn.dataset.row = idx;
-                cellBtn.textContent = cell.getValue();
+                cellBtn.textContent = numToMark(cell.getValue());
                 boardDiv.appendChild(cellBtn);
             });
         })
+    }
+
+    // convert player number to mark symbol
+    const numToMark = (number) => {
+        if (number === 1) return 'X';
+        else if (number === 2) return 'O';
+        else return '';
     }
 
     // add eventlistener to the board func
