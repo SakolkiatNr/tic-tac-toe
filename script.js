@@ -125,40 +125,58 @@ function GameController(
     //     r1c3 r2c2 r3c1 diagonal win
 
     function checkWinner(board) {
+        // return winner marker or 'draw'
 
-        function checkRows(board) {
+        function checkRows() {
             for (let i = 0; i < 3; i++) {
-                if (board[i][0].getValue() !== 0 &&
-                    board[i][0].getValue() === board[i][1] &&
-                    board[i][1].getValue() === board[i][2])
-                    return true;
+                let player = board[i][0].getValue();
+
+                if (player !== 0 &&
+                    player === board[i][1].getValue() &&
+                    board[i][1].getValue() === board[i][2].getValue())
+                    return player;
             }
-            return false;
+            return null;
         }
-        function checkCols(board) {
-            for (let j = 0; j < 3; i++) {
-                if (board[0][j].getValue() !== 0 &&
-                    board[0][j].getValue() === board[1][j] &&
-                    board[1][j].getValue() === board[2][j])
-                    return true;
+        function checkCols() {
+            for (let j = 0; j < 3; j++) {
+                let player = board[0][j].getValue();
+                if (player !== 0 &&
+                    player === board[1][j].getValue() &&
+                    board[1][j].getValue() === board[2][j].getValue())
+                    return player;
             }
-            return false;
+            return null;
         }
-        function checkDiagonal(board) {
-            // top-left to bottom-right
-            if (board[0][0] !== 0 &&
-                board[0][0] === board[1][1] &&
-                board[1][1] === board[2][2]
-            ) return true;
-
-            // top-right to bottom-left
-            if (board[0][2] !== 0 &&
-                board[0][2] === board[1][1] &&
-                board[1][1] === board[2][0]
-            ) return true;
+        function checkDiagonal() {
+            let player = board[1][1].getValue();
+            if (player !== 0) {
+                // top-left to bottom-right
+                if (player === board[0][0].getValue() && player === board[2][2].getValue())
+                    return player;
+                // top-right to bottom-left
+                if (player === board[0][2].getValue() && player === board[2][0].getValue())
+                    return player;
+            }
+            return null;
         }
 
+        function detectDraw() {
+            for (let i = 0; i < 3; i++) {
+                for (let j = 0; j < 3; j++) {
+                     if (board[i][j].getValue() === 0) {
+                        return false
+                     }
+                }
+            }
+            return true;
+        }
 
+        let winner = checkRows() || checkCols() || checkDiagonal();
+        if (winner) return winner;
+        if (detectDraw()) return 'draw';
+
+        return null;
     }
 
     // Initial game message
