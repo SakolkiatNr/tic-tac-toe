@@ -15,6 +15,12 @@ function Gameboard() {
 }
 
 function Cell() {
+    /* cell represent one square of the board:
+    0: cell is empty
+    1: Player1's token
+    2: Player2's token
+    */
+
     let value = 0;
 
     // set player token when cell is being clicked
