@@ -6,5 +6,11 @@
     height: 300px;
 
     border: none;
-    /* background-color: red; */
+}
+
+.cell {
+    border: none;
+    margin: 2px;
+
+    font-size: 60px;
 }
