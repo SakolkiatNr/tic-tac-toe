@@ -77,11 +77,13 @@ function GameController(
     const players = [
         {
             name: playerOneName,
-            mark: 1
+            mark: 1,
+            score: 0
         },
         {
             name: playerTwoName,
-            mark: 2
+            mark: 2,
+            score: 0
         }
     ];
 
@@ -96,19 +98,31 @@ function GameController(
 
     const printNewTurn = () => {
         board.printBoard();
-        console.log(`${getActivePlayer().name}'s turn.`);
+        // console.log(`Status: ${getActivePlayer().name}'s turn.`);
+        console.log('');
     };
 
     // receive player input
     const playRound = (row, col) => {
-        console.log(`${getActivePlayer().name}'s turn!`);
+        // console.log(`Current: ${getActivePlayer().name}'s turn!`);
         board.addMark(getActivePlayer().mark, row, col);
 
         // check winner
-        console.log(`result: ${checkWinner(board.getBoard())}`);
+        printNewTurn();
+        if (checkWinner(board.getBoard()) === 1 || checkWinner(board.getBoard()) === 2) {
+            console.log(`${getActivePlayer().name} is the winner`)
+            // pop up winner window
+            // increase winner score
+            // reset board
+            return;
+        }
+        if (checkWinner(board.getBoard()) === 'draw') {
+            console.log('draw');
+            return;
+        }
 
         switchPlayerTurn();
-        printNewTurn();
+        // printNewTurn();
     }
 
     
@@ -211,7 +225,6 @@ function ScreenController() {
         if (selectedColumn === undefined || selectedRow === undefined) return;
 
         game.playRound(selectedRow, selectedColumn);
-        console.log('pressed');
         updateScreen();
     }
     // add event listener
