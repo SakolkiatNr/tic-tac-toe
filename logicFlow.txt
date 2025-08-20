@@ -22,7 +22,7 @@ my approach:
 - create player()
     - input player 1 name
     - input player 2 name
-
+- select active player
 - when click
     - newRound()
         - player1

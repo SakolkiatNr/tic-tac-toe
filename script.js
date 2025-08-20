@@ -59,4 +59,25 @@ function GameController(
 ) {
     
     const board = Gameboard();
+
+    const players = [
+        {
+            name: playerOneName,
+            mark: 1
+        },
+        {
+            name: playerTwoName,
+            mark: 2
+        }
+    ];
+
+    // Starting player
+    let activePlayer = players[0];
+
+    const switchPlayerTurn = () => {
+        activePlayer = activePlayer === players[0] ? players[1] : players[0];
+    };
+
+    const getActivePlayer = () => activePlayer;
+
 }
