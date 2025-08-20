@@ -26,8 +26,20 @@ function Gameboard() {
         console.log(boardWithValue);
     }
 
-    return { getBoard, printBoard };
+    // Add player's mark to a board
+    const addMark = (player, row, col) => {
+        if (board[row][col].getValue() === 0) {
+            board[row][col].addMark(player);
+            printBoard();
+        }
+        // else console.log('lmao');
+        else return 'This cell is taken!'
+    };
+
+    return { getBoard, printBoard, addMark };
 }
+
+const test = Gameboard();
 
 function Cell() {
     /* cell represent one square of the board:
@@ -82,9 +94,24 @@ function GameController(
 
     const printNewTurn = () => {
         board.printBoard();
-        console.log(`${getActivePlayer.name}'s turn.`);
+        console.log(`${getActivePlayer().name}'s turn.`);
     };
 
+    const playRound = (markPos)
 
+    // printNewTurn
+    // receive player input
+        // check cell value
+            // mark cell
+    // update board + update state
+    // check winner
+        // if true
+            // declare winner
+            // reset button
+            // clear board
+            // reset score
+        // else return
+    // switchPlayerTurn()
+    // printNewTurn
 
 }
