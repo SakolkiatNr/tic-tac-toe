@@ -119,7 +119,7 @@ function GameController(
     }
 
     // winning condition
-    //     r(n) + c123 row win
+    //     r(n) + c123 row win 
     //     cn + r123 column win
     //     r1c1 r2c2 r3c3 diagonal win
     //     r1c3 r2c2 r3c1 diagonal win
@@ -133,6 +133,29 @@ function GameController(
                     board[i][1].getValue() === board[i][2])
                     return true;
             }
+            return false;
+        }
+        function checkCols(board) {
+            for (let j = 0; j < 3; i++) {
+                if (board[0][j].getValue() !== 0 &&
+                    board[0][j].getValue() === board[1][j] &&
+                    board[1][j].getValue() === board[2][j])
+                    return true;
+            }
+            return false;
+        }
+        function checkDiagonal(board) {
+            // top-left to bottom-right
+            if (board[0][0] !== 0 &&
+                board[0][0] === board[1][1] &&
+                board[1][1] === board[2][2]
+            ) return true;
+
+            // top-right to bottom-left
+            if (board[0][2] !== 0 &&
+                board[0][2] === board[1][1] &&
+                board[1][1] === board[2][0]
+            ) return true;
         }
 
 
