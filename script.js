@@ -120,14 +120,14 @@ function GameController(
         if (checkWinner(board.getBoard()) === 1 || checkWinner(board.getBoard()) === 2) {
             console.log(`${getActivePlayer().name} is the winner`)
 
-            // pop up winner window
             // increase winner score
             increasePlayerScore(getActivePlayer());
-            // reset board
+            showResult().gameResult();
             return;
         }
         if (checkWinner(board.getBoard()) === 'draw') {
             console.log('draw');
+            showResult().gameDraw();
             return;
         }
 
@@ -193,6 +193,26 @@ function GameController(
         // console.log(`${player.name}'s score: ${player.score}`);
     }
 
+    // display game result
+    function showResult() {
+        const resultWin = document.querySelector('.game-result');
+        const resultText = document.querySelector('#result');
+
+        const gameResult = () => {
+            resultText.textContent = `${getActivePlayer().name} wins!`;
+        }
+
+        const gameDraw = () => {
+            resultText.textContent = 'Draw!';
+        }
+
+        // show result popup
+        resultWin.showModal();
+
+        return {gameDraw, gameResult};
+    }
+
+
     // Initial game message
     printNewTurn();
 
@@ -250,12 +270,9 @@ function ScreenController() {
         // Prevent changing turn when click the same spot
         if (e.target.textContent !== '') return;
 
-
-
         game.playRound(selectedRow, selectedColumn);
         updateScreen();
     }
-
 
     // add event listener
     boardDiv.addEventListener('click', clickHandlerBoard);
@@ -267,9 +284,7 @@ function ScreenController() {
 ScreenController();
 
 // !TODO
-// Fix when click on the same cell multipletimes
-// Add modal when player wins or draw
 // Add score display
-// Add player turn display
+// Add start button
 // Add restart game
     // reset player name and score

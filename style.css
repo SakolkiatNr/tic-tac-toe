@@ -5,7 +5,10 @@
     box-sizing: border-box;
     font-family: sans-serif, helvetica, monospace, system-ui;
 }
-
+.game-result {
+    padding: 50px;
+    border: none;
+}
 .container {
     display: flex;
     flex-direction: column;
