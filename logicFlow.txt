@@ -33,12 +33,12 @@ my approach:
             - if cell token != 0
                 - return
         - render board()
-        - swap player token
 
         - if checkWinner()
             return
         - else 
             newRound()
+        - swap player turn
 
 - checkWinner(currentPlayer)
     - if cell match 3 in a row

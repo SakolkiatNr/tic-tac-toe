@@ -33,7 +33,7 @@ function Gameboard() {
             printBoard();
         }
         // else console.log('lmao');
-        else return 'This cell is taken!'
+        else return 'This cell was taken!'
     };
 
     return { getBoard, printBoard, addMark };
@@ -97,21 +97,31 @@ function GameController(
         console.log(`${getActivePlayer().name}'s turn.`);
     };
 
-    const playRound = (markPos)
-
-    // printNewTurn
     // receive player input
-        // check cell value
-            // mark cell
-    // update board + update state
-    // check winner
-        // if true
-            // declare winner
-            // reset button
-            // clear board
-            // reset score
-        // else return
-    // switchPlayerTurn()
-    // printNewTurn
+    const playRound = (row, col) => {
+        console.log(`${getActivePlayer.name}'s turn!`);
+        board.addMark(getActivePlayer.mark, row, col);
 
+        // Check winner function here
+        // check winner
+            // if true
+                // declare winner
+                // reset button
+                // clear board
+                // reset score
+            // else return
+
+        switchPlayerTurn();
+        printNewTurn();
+    }
+
+    // Initial game message
+    printNewTurn();
+
+    return {
+        playRound,
+        getActivePlayer
+    }
 }
+
+const game1 = GameController();
