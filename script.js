@@ -172,6 +172,9 @@ function GameController(
             return true;
         }
 
+        function detectDraw() {
+            board.every(row => row.every(cell => cell.getValue() !== 0));
+        }
         let winner = checkRows() || checkCols() || checkDiagonal();
         if (winner) return winner;
         if (detectDraw()) return 'draw';
