@@ -23,11 +23,6 @@ my approach:
     - input player 1 name
     - input player 2 name
 
-- checkWinner(currentPlayer)
-    - if cell match 3 in a row
-        - print winner
-    - else return;
-
 - when click
     - newRound()
         - player1
@@ -45,7 +40,10 @@ my approach:
         - else 
             newRound()
 
-
+- checkWinner(currentPlayer)
+    - if cell match 3 in a row
+        - print winner
+    - else return;
 
 - reset()
     - reset board value to 0()

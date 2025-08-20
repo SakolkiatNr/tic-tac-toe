@@ -12,6 +12,10 @@ function Gameboard() {
             board[i].push(Cell());
         }
     }
+
+    // var for UI
+    const getBoard = () => board;
+
 }
 
 function Cell() {
