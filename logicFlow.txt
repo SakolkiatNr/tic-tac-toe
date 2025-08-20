@@ -5,10 +5,11 @@ concept checklist:
 - Factory function
 - Closure
 - State
+- Constructor
 
 my approach:
 
-- create gameboard
+- create gameboard()
     - create array of gameboard 3x3
     arr = r1[c1, c2, c3],
           r2[c1, c2, c3],
@@ -46,3 +47,6 @@ my approach:
 
 
 
+- reset()
+    - reset board value to 0()
+    - reset player score()
