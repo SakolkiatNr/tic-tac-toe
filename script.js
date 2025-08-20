@@ -13,20 +13,22 @@ function Gameboard() {
             board[i].push(Cell());
         }
     }
-
+    // reset board
+    const resetBoard = () => {
+        board.forEach(row => {
+            row.forEach(cell => cell.resetValue());
+        });
+    }
+    
     // variable for UI
     const getBoard = () => board;
 
-    // gameboard display on console
+    // map value each row, and each column 
     const printBoard = () => {
-        // map value each row, and each column 
+        // gameboard display on console
         const boardWithValue = board.map((row) => 
             row.map((cell) => cell.getValue())
         );
-        // console.log(boardWithValue);
-        
-        // const [a, b, c] = boardWithValue;
-        // console.log([a,b, c]);
         console.table(boardWithValue);
     }
 
@@ -60,9 +62,15 @@ function Cell() {
     // retrieve current value of this cell
     const getValue = () => value;
 
+    // reset cell value
+    const resetValue = () => {
+        value = 0;
+    };
+
     return {
         addMark,
-        getValue
+        getValue,
+        resetValue
     };
 }
 
@@ -111,6 +119,7 @@ function GameController(
         printNewTurn();
         if (checkWinner(board.getBoard()) === 1 || checkWinner(board.getBoard()) === 2) {
             console.log(`${getActivePlayer().name} is the winner`)
+
             // pop up winner window
             // increase winner score
             increasePlayerScore(getActivePlayer());
@@ -181,7 +190,7 @@ function GameController(
 
     function increasePlayerScore(player) {
         player.score++;
-        console.log(`${player.name}'s score: ${player.score}`);
+        // console.log(`${player.name}'s score: ${player.score}`);
     }
 
     // Initial game message
