@@ -59,5 +59,8 @@ obj {
 [obj, obj, obj],
 [obj, obj, obj]
 
-how to get coordinate
-board[row][col]
+winning condition
+rn + c123
+cn + r123
+r1c1 r2c2 r3c3
+r1c3 r2c2 r3c1

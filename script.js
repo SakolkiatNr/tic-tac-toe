@@ -23,14 +23,18 @@ function Gameboard() {
         const boardWithValue = board.map((row) => 
             row.map((cell) => cell.getValue())
         );
-        console.log(boardWithValue);
+        // console.log(boardWithValue);
+        
+        // const [a, b, c] = boardWithValue;
+        // console.log([a,b, c]);
+        console.table(boardWithValue);
     }
 
     // Add player's mark to a board
     const addMark = (player, row, col) => {
         if (board[row][col].getValue() === 0) {
             board[row][col].addMark(player);
-            printBoard();
+            // printBoard();
         }
         // else console.log('lmao');
         else return 'This cell was taken!'
@@ -39,8 +43,7 @@ function Gameboard() {
     return { getBoard, printBoard, addMark };
 }
 
-const test = Gameboard();
-
+// Cell data
 function Cell() {
     /* cell represent one square of the board:
     0: cell is empty
@@ -99,8 +102,8 @@ function GameController(
 
     // receive player input
     const playRound = (row, col) => {
-        console.log(`${getActivePlayer.name}'s turn!`);
-        board.addMark(getActivePlayer.mark, row, col);
+        console.log(`${getActivePlayer().name}'s turn!`);
+        board.addMark(getActivePlayer().mark, row, col);
 
         // Check winner function here
         // check winner
@@ -113,6 +116,26 @@ function GameController(
 
         switchPlayerTurn();
         printNewTurn();
+    }
+
+    // winning condition
+    //     r(n) + c123 row win
+    //     cn + r123 column win
+    //     r1c1 r2c2 r3c3 diagonal win
+    //     r1c3 r2c2 r3c1 diagonal win
+
+    function checkWinner(board) {
+
+        function checkRows(board) {
+            for (let i = 0; i < 3; i++) {
+                if (board[i][0].getValue() !== 0 &&
+                    board[i][0].getValue() === board[i][1] &&
+                    board[i][1].getValue() === board[i][2])
+                    return true;
+            }
+        }
+
+
     }
 
     // Initial game message
