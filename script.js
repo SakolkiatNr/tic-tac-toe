@@ -161,7 +161,7 @@ function GameController(
     return {
         playRound,
         getActivePlayer,
-        getBoard: board.getBoard()
+        getBoard: board.getBoard
     }
 }
 
@@ -182,13 +182,13 @@ function ScreenController() {
         playerTurnDiv.textContent = `${activePlayer.name}'s turn...`;
 
         // render boardcells
-        board.forEach(row => {
+        board.forEach((row, idx) => {
             row.forEach((cell, index) => {
                 // button for each cell
                 const cellBtn = document.createElement('button');
                 cellBtn.classList.add('cell');
                 cellBtn.dataset.column = index;
-                cellBtn.dataset.row = row;
+                cellBtn.dataset.row = idx;
                 cellBtn.textContent = cell.getValue();
                 boardDiv.appendChild(cellBtn);
             });
@@ -210,4 +210,6 @@ function ScreenController() {
     // initial render
     updateScreen();
 }
+
+ScreenController();
 
