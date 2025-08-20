@@ -144,6 +144,15 @@ function GameController(
             return null;
         }
 
+        function checkDiagonal() {
+            let player = board[1][1].getValue();
+            if (player !== 0) {
+                if (player === board[0][0].getValue() && player === board[2][2].getValue()) return player;
+                if (player === board[0][2].getValue() && player === board[2][0].getValue()) return player;
+            }
+            return null;
+        }
+
         function detectDraw() {
             return board.every(row => row.every(cell => cell.getValue() !== 0));
         }
@@ -197,11 +206,12 @@ function ScreenController() {
 
     // add eventlistener to the board func
     function clickHandlerBoard(e) {
-        const selectedColumn = e.target.dataset.column
-        const selectedRow = e.target.dataset.row
-        if (!selectedColumn || selectedRow) return;
+        const selectedColumn = parseInt(e.target.dataset.column);
+        const selectedRow = parseInt(e.target.dataset.row);
+        if (selectedColumn === undefined || selectedRow === undefined) return;
 
         game.playRound(selectedRow, selectedColumn);
+        console.log('pressed');
         updateScreen();
     }
     // add event listener
