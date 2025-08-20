@@ -113,6 +113,7 @@ function GameController(
             console.log(`${getActivePlayer().name} is the winner`)
             // pop up winner window
             // increase winner score
+            increasePlayerScore(getActivePlayer());
             // reset board
             return;
         }
@@ -176,6 +177,11 @@ function GameController(
         if (detectDraw()) return 'draw';
 
         return null;
+    }
+
+    function increasePlayerScore(player) {
+        player.score++;
+        console.log(`${player.name}'s score: ${player.score}`);
     }
 
     // Initial game message
