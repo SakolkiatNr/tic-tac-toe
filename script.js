@@ -80,4 +80,11 @@ function GameController(
 
     const getActivePlayer = () => activePlayer;
 
+    const printNewTurn = () => {
+        board.printBoard();
+        console.log(`${getActivePlayer.name}'s turn.`);
+    };
+
+
+
 }
