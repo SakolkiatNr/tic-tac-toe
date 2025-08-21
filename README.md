@@ -3,7 +3,8 @@
 ![](/preview/tictacprev.gif)
 
 A Tic Tac Toe game built with JavaScript.
-This project was created for practice and learning Js concept such as factory functions, closures, state management. So I keep the simple design
+This project was created for practice and learning Js concept such as factory functions, closures, state management. 
+The design is intentionally kept simple to focus on the logic
 
 # What I learned
 - State Management: How to maintain and update game state (board, player, active turn, scores)
