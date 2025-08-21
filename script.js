@@ -47,10 +47,6 @@ function Gameboard() {
 
 // Cell data
 function Cell() {
-    /* cell represent one square of the board:
-    0: cell is empty
-    1: Player1's token
-    2: Player2's token */
 
     let value = 0;
 
@@ -134,7 +130,6 @@ function GameController(
         switchPlayerTurn();
         // printNewTurn();
     }
-
     
     function checkWinner(board) {
         // winning condition
@@ -251,9 +246,7 @@ function ScreenController() {
     const p1ScoreTarget = document.querySelector('.p-score1');
     const p2ScoreTarget = document.querySelector('.p-score2');
     
-    // display Player names
-    p1NameTarget.textContent = `${game.players[0].name}`;
-    p2NameTarget.textContent = `${game.players[1].name}`;
+    
 
     const updateScreen = () => {
         // clear screen
@@ -267,10 +260,12 @@ function ScreenController() {
         playerTurnDiv.textContent = `${activePlayer.name}'s turn...`;
 
         // display player's scores
-        p1ScoreTarget.textContent = `Score: ${game.players[0].score}`
-        p2ScoreTarget.textContent = `Score: ${game.players[1].score}`
+        // display Player names
+        p1NameTarget.textContent = `${game.players[0].name}`;
+        p2NameTarget.textContent = `${game.players[1].name}`;
+        p1ScoreTarget.textContent = `Score: ${game.players[0].score}`;
+        p2ScoreTarget.textContent = `Score: ${game.players[1].score}`;
         
-
         // render boardcells
         board.forEach((row, idx) => {
             row.forEach((cell, index) => {
@@ -329,6 +324,5 @@ function ScreenController() {
 ScreenController();
 
 // !TODO
-// Add start button
 // Add restart game
     // reset player name and score
