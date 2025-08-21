@@ -119,11 +119,13 @@ function GameController(
             // increase winner score
             increasePlayerScore(getActivePlayer());
             showResult().gameResult();
+            activePlayer = players[0];
             return;
         }
         if (checkWinner(board.getBoard()) === 'draw') {
             console.log('draw');
             showResult().gameDraw();
+            activePlayer = player[0];
             return;
         }
 

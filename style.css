@@ -31,6 +31,8 @@
     gap: 48px;
     align-items: center;
     justify-content: center;
+
+    font-weight: bold;
 }
 
 .player-score > div {
@@ -87,7 +89,7 @@ button#reset:hover {
     background-color: red;
     color: white;
     transform: scale(1.05);
-    transition: all 0.1s ease-in-out;
+    transition: all 0.2s ease-in-out;
 }
 
 #vs {
