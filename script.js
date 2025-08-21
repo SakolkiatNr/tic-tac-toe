@@ -194,10 +194,11 @@ function GameController(
     }
 
     // display game result
-    function showResult() {
-        const resultWin = document.querySelector('.game-result');
-        const resultText = document.querySelector('#result');
-
+    const resultWin = document.querySelector('.game-result');
+    const resultText = document.querySelector('#result');
+    const nextBtn = document.querySelector('#next-btn');
+    
+    const showResult = () => {
         const gameResult = () => {
             resultText.textContent = `${getActivePlayer().name} wins!`;
         }
@@ -208,10 +209,17 @@ function GameController(
 
         // show result popup
         resultWin.showModal();
-
-        return {gameDraw, gameResult};
+        return { gameDraw, gameResult };
     }
 
+    // play next game button
+    const playNext = () => {
+        resultWin.close();
+        board.resetBoard();
+        board.printBoard(); // it's working yay!
+    }
+
+    // nextBtn.addEventListener('click', playNext);
 
     // Initial game message
     printNewTurn();
@@ -219,7 +227,8 @@ function GameController(
     return {
         playRound,
         getActivePlayer,
-        getBoard: board.getBoard
+        getBoard: board.getBoard,
+        playNext
     }
 }
 
@@ -274,8 +283,16 @@ function ScreenController() {
         updateScreen();
     }
 
+    const nextBtn = document.querySelector('#next-btn');
+    const resetScreen = () => {
+        game.playNext();
+        updateScreen();
+    }
+
+    
     // add event listener
     boardDiv.addEventListener('click', clickHandlerBoard);
+    nextBtn.addEventListener('click', resetScreen);
     
     // initial render
     updateScreen();
