@@ -9,6 +9,11 @@
     padding: 50px;
     border: none;
 }
+
+.player-score {
+    display: flex;
+    gap: 48px;
+}
 .container {
     display: flex;
     flex-direction: column;

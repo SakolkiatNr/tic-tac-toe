@@ -94,7 +94,7 @@ function GameController(
             score: 0
         }
     ];
-
+    
     // Starting player
     let activePlayer = players[0];
 
@@ -196,7 +196,6 @@ function GameController(
     // display game result
     const resultWin = document.querySelector('.game-result');
     const resultText = document.querySelector('#result');
-    const nextBtn = document.querySelector('#next-btn');
     
     const showResult = () => {
         const gameResult = () => {
@@ -219,7 +218,14 @@ function GameController(
         board.printBoard(); // it's working yay!
     }
 
-    // nextBtn.addEventListener('click', playNext);
+    // reset player scores
+    const resetGame = () => {
+        players[0].score = 0;
+        players[1].score = 0;
+        board.resetBoard();
+        activePlayer = players[0];
+    }
+
 
     // Initial game message
     printNewTurn();
@@ -227,8 +233,10 @@ function GameController(
     return {
         playRound,
         getActivePlayer,
+        players,
         getBoard: board.getBoard,
-        playNext
+        playNext,
+        resetGame
     }
 }
 
@@ -236,6 +244,16 @@ function ScreenController() {
     const game = GameController();
     const playerTurnDiv = document.querySelector('.turn');
     const boardDiv = document.querySelector('.board');
+    const resetBtn = document.querySelector('#reset');
+
+    const p1NameTarget = document.querySelector('.p-name1');
+    const p2NameTarget = document.querySelector('.p-name2');
+    const p1ScoreTarget = document.querySelector('.p-score1');
+    const p2ScoreTarget = document.querySelector('.p-score2');
+    
+    // display Player names
+    p1NameTarget.textContent = `${game.players[0].name}`;
+    p2NameTarget.textContent = `${game.players[1].name}`;
 
     const updateScreen = () => {
         // clear screen
@@ -247,6 +265,11 @@ function ScreenController() {
 
         // display player's turn
         playerTurnDiv.textContent = `${activePlayer.name}'s turn...`;
+
+        // display player's scores
+        p1ScoreTarget.textContent = `Score: ${game.players[0].score}`
+        p2ScoreTarget.textContent = `Score: ${game.players[1].score}`
+        
 
         // render boardcells
         board.forEach((row, idx) => {
@@ -289,10 +312,15 @@ function ScreenController() {
         updateScreen();
     }
 
+    const resetGame = () => {
+        game.resetGame();
+        updateScreen();
+    }
     
     // add event listener
     boardDiv.addEventListener('click', clickHandlerBoard);
     nextBtn.addEventListener('click', resetScreen);
+    resetBtn.addEventListener('click', resetGame);
     
     // initial render
     updateScreen();
@@ -301,7 +329,6 @@ function ScreenController() {
 ScreenController();
 
 // !TODO
-// Add score display
 // Add start button
 // Add restart game
     // reset player name and score
